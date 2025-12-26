@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《富有的习惯》思维导图</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .author {
+            margin-top: 10px;
+            font-style: italic;
+            color: #f1c40f;
+        }
+        
+        .mindmap-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .central-node {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            border: 8px solid #f1c40f;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .central-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .central-node i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .central-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .branches-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            width: 100%;
+        }
+        
+        .branch {
+            width: 220px;
+            position: relative;
+        }
+        
+        .branch-line {
+            height: 80px;
+            width: 4px;
+            background-color: #7f8c8d;
+            margin: 0 auto;
+        }
+        
+        .branch-node {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-top: 6px solid;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .branch-node:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .branch-node i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .branch-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .branch-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .sub-nodes {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .sub-node {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 4px solid;
+            text-align: left;
+        }
+        
+        .sub-node:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sub-title i {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        
+        .details-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 450px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            z-index: 100;
+        }
+        
+        .details-panel.active {
+            transform: translateX(0);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+        
+        .details-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+        
+        .details-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .details-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #ecf0f1;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .details-content {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .details-content p {
+            margin-bottom: 15px;
+        }
+        
+        .details-content ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .details-content li {
+            margin-bottom: 8px;
+        }
+        
+        .quote {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+        
+        .branch-1 { border-color: #3498db; }
+        .branch-2 { border-color: #2ecc71; }
+        .branch-3 { border-color: #e74c3c; }
+        .branch-4 { border-color: #f39c12; }
+        
+        .branch-1 .branch-node { border-color: #3498db; }
+        .branch-2 .branch-node { border-color: #2ecc71; }
+        .branch-3 .branch-node { border-color: #e74c3c; }
+        .branch-4 .branch-node { border-color: #f39c12; }
+        
+        .branch-1 .sub-node { border-color: #3498db; }
+        .branch-2 .sub-node { border-color: #2ecc71; }
+        .branch-3 .sub-node { border-color: #e74c3c; }
+        .branch-4 .sub-node { border-color: #f39c12; }
+        
+        .branch-1 i { color: #3498db; }
+        .branch-2 i { color: #2ecc71; }
+        .branch-3 i { color: #e74c3c; }
+        .branch-4 i { color: #f39c12; }
+        
+        @media (max-width: 1100px) {
+            .branches-container {
+                gap: 20px;
+            }
+            
+            .branch {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .branches-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .branch {
+                width: 80%;
+                max-width: 400px;
+            }
+            
+            .branch-line {
+                height: 40px;
+            }
+            
+            .details-panel {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .central-node {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .central-title {
+                font-size: 1.4rem;
+            }
+            
+            .branch {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>《富有的习惯》思维导图</h1>
+            <p class="subtitle">基于托马斯·科里（Thomas C. Corley）对177位自力更生富人的习惯研究，总结出的改变生活的核心习惯</p>
+            <p class="author">作者：托马斯·科里（Thomas C. Corley）</p>
+        </header>
+        
+        <div class="mindmap-container">
+            <div class="central-node" id="centralNode">
+                <i class="fas fa-crown"></i>
+                <div class="central-title">富有的习惯</div>
+                <div class="central-subtitle">成功人士的日常习惯</div>
+            </div>
+            
+            <div class="branches-container">
+                <!-- 分支1：日常习惯 -->
+                <div class="branch branch-1">
+                    <div class="branch-line"></div>
+                    <div class="branch-node" data-node="daily-habits">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="branch-title">日常习惯</div>
+                        <div class="branch-description">成功人士的每日例行公事</div>
+                    </div>
+                    <div class="sub-nodes">
+                        <div class="sub-node" data-node="morning-ritual">
+                            <div class="sub-title">早起晨间仪式 <i class="fas fa-sun"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="goal-focused">
+                            <div class="sub-title">目标导向 <i class="fas fa-bullseye"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="continuous-learning">
+                            <div class="sub-title">持续学习 <i class="fas fa-graduation-cap"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="health-first">
+                            <div class="sub-title">健康优先 <i class="fas fa-heartbeat"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 分支2：人际关系 -->
+                <div class="branch branch-2">
+                    <div class="branch-line"></div>
+                    <div class="branch-node" data-node="relationships">
+                        <i class="fas fa-users"></i>
+                        <div class="branch-title">人际关系</div>
+                        <div class="branch-description">建立和维护高质量关系</div>
+                    </div>
+                    <div class="sub-nodes">
+                        <div class="sub-node" data-node="network-building">
+                            <div class="sub-title">人脉建设 <i class="fas fa-handshake"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="avoid-toxic">
+                            <div class="sub-title">远离消耗者 <i class="fas fa-user-slash"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="mentorship">
+                            <div class="sub-title">寻求导师 <i class="fas fa-chalkboard-teacher"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="giving-back">
+                            <div class="sub-title">回馈社会 <i class="fas fa-hands-helping"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 分支3：财务习惯 -->
+                <div class="branch branch-3">
+                    <div class="branch-line"></div>
+                    <div class="branch-node" data-node="financial-habits">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="branch-title">财务习惯</div>
+                        <div class="branch-description">明智的财务决策与管理</div>
+                    </div>
+                    <div class="sub-nodes">
+                        <div class="sub-node" data-node="living-below">
+                            <div class="sub-title">量入为出 <i class="fas fa-piggy-bank"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="automatic-savings">
+                            <div class="sub-title">自动储蓄 <i class="fas fa-robot"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="diversified-investing">
+                            <div class="sub-title">多元化投资 <i class="fas fa-chart-pie"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="financial-education">
+                            <div class="sub-title">财务教育 <i class="fas fa-book-open"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 分支4：自我提升 -->
+                <div class="branch branch-4">
+                    <div class="branch-line"></div>
+                    <div class="branch-node" data-node="self-improvement">
+                        <i class="fas fa-brain"></i>
+                        <div class="branch-title">自我提升</div>
+                        <div class="branch-description">持续成长与心态培养</div>
+                    </div>
+                    <div class="sub-nodes">
+                        <div class="sub-node" data-node="positive-mindset">
+                            <div class="sub-title">积极心态 <i class="fas fa-smile"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="embracing-failure">
+                            <div class="sub-title">拥抱失败 <i class="fas fa-rocket"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="self-discipline">
+                            <div class="sub-title">自律 <i class="fas fa-user-check"></i></div>
+                        </div>
+                        <div class="sub-node" data-node="purpose-driven">
+                            <div class="sub-title">目标驱动 <i class="fas fa-flag-checkered"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <p><i class="fas fa-mouse-pointer"></i> 点击任意节点查看详细说明</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 详情面板 -->
+    <div class="overlay" id="overlay"></div>
+    <div class="details-panel" id="detailsPanel">
+        <button class="close-btn" id="closeBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="details-header">
+            <h2 class="details-title" id="detailsTitle">富有的习惯</h2>
+            <span class="details-category" id="detailsCategory">核心概念</span>
+        </div>
+        <div class="details-content" id="detailsContent">
+            <p>《富有的习惯》是托马斯·科里（Thomas C. Corley）历时5年研究177位自力更生的百万富翁后总结的成功习惯。他发现，富人与穷人的日常习惯有根本性差异，这些差异决定了他们的财富积累和人生成就。</p>
+            
+            <div class="quote">
+                "成功不是偶然的，而是日常习惯的必然结果。富人之所以富有，是因为他们养成了那些能带来财富的习惯。"
+            </div>
+            
+            <p>科里发现，富人的习惯并非与生俱来，而是后天培养的结果。任何人都可以通过改变习惯来改变自己的财务状况和生活质量。</p>
+            
+            <p>本书的核心观点是：习惯决定命运。通过有意识地培养"富有的习惯"，任何人都可以改善自己的财务状况，提高生活满意度，并实现长期的成功。</p>
+            
+            <p>点击思维导图中的各个节点，探索每个习惯的详细内容。</p>
+        </div>
+    </div>
+
+    <script>
+        // 节点数据 - 每个节点的详细信息
+        const nodeData = {
+            "central": {
+                title: "富有的习惯",
+                category: "核心概念",
+                content: `
+                    <p>《富有的习惯》是托马斯·科里（Thomas C. Corley）历时5年研究177位自力更生的百万富翁后总结的成功习惯。他发现，富人与穷人的日常习惯有根本性差异，这些差异决定了他们的财富积累和人生成就。</p>
+                    
+                    <div class="quote">
+                        "成功不是偶然的，而是日常习惯的必然结果。富人之所以富有，是因为他们养成了那些能带来财富的习惯。"
+                    </div>
+                    
+                    <p>科里发现，富人的习惯并非与生俱来，而是后天培养的结果。任何人都可以通过改变习惯来改变自己的财务状况和生活质量。</p>
+                    
+                    <p>本书的核心观点是：习惯决定命运。通过有意识地培养"富有的习惯"，任何人都可以改善自己的财务状况，提高生活满意度，并实现长期的成功。</p>
+                    
+                    <p>科里的研究发现了许多关键区别：</p>
+                    
+                    <ul>
+                        <li><strong>88%的富人每天至少阅读30分钟</strong>，主要是自我提升类书籍</li>
+                        <li><strong>76%的富人坚持有氧运动</strong>，每周至少4天</li>
+                        <li><strong>80%的富人专注于实现某个单一目标</strong></li>
+                        <li><strong>富人会主动建立和维护人际关系网络</strong></li>
+                        <li><strong>富人量入为出，避免不必要的债务</strong></li>
+                    </ul>
+                    
+                    <p>这些习惯相互关联，形成一个良性循环，帮助富人在财务、健康、人际关系和个人成长等方面取得持续进步。</p>
+                `
+            },
+            "daily-habits": {
+                title: "日常习惯",
+                category: "成功人士的每日例行公事",
+                content: `
+                    <p>日常习惯是富人成功的基石。科里的研究发现，富人有高度结构化的日常生活，这些日常习惯为他们提供了稳定性和可预测性，让他们能够专注于长期目标。</p>
+                    
+                    <p>富人的日常习惯通常包括：</p>
+                    
+                    <ul>
+                        <li><strong>早起</strong>：至少在工作开始前3小时起床</li>
+                        <li><strong>晨间仪式</strong>：包括运动、阅读和计划一天的工作</li>
+                        <li><strong>目标设定</strong>：每天回顾和更新目标</li>
+                        <li><strong>时间管理</strong>：使用待办事项清单和时间块</li>
+                        <li><strong>健康习惯</strong>：注重饮食、运动和睡眠</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "富人不会让一天'就这样发生'，而是有意识地设计每一天。"
+                    </div>
+                    
+                    <p>这些日常习惯的关键在于一致性和自律。富人明白，小的日常胜利会累积成巨大的长期成功。他们不会依赖意志力，而是通过建立例行公事和习惯来自动化成功行为。</p>
+                    
+                    <p>科里指出，改变习惯需要约66天的时间。通过坚持新的日常习惯，任何人都可以逐渐重塑自己的生活轨迹。</p>
+                `
+            },
+            "morning-ritual": {
+                title: "早起晨间仪式",
+                category: "日常习惯",
+                content: `
+                    <p>富人的早晨通常是他们一天中最有价值的时间。科里的研究发现，<strong>50%的富人在工作开始前至少3小时起床</strong>。这段时间他们不受干扰，可以专注于个人发展、健康和学习。</p>
+                    
+                    <p>典型的富人晨间仪式包括：</p>
+                    
+                    <ul>
+                        <li><strong>运动</strong>：76%的富人每天进行有氧运动，通常在早晨</li>
+                        <li><strong>阅读</strong>：88%的富人每天至少阅读30分钟，学习新知识</li>
+                        <li><strong>冥想或反思</strong>：许多富人通过冥想或日记来开始一天</li>
+                        <li><strong>计划一天</strong>：80%的富人专注于实现当天的首要目标</li>
+                        <li><strong>健康早餐</strong>：富人有营养均衡的早餐习惯</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "早晨的时光决定了你一天的基调。富人利用这段时间为成功做好准备。"
+                    </div>
+                    
+                    <p>晨间仪式的重要性在于，它为一天设定了积极的基调。在大多数人开始工作之前，富人已经完成了个人发展活动，这给了他们心理优势和更多可用时间。</p>
+                    
+                    <p>科里建议，即使你不是"早晨型人"，也可以通过逐渐调整起床时间来建立晨间仪式。关键是找到适合自己的早晨例行公事，并坚持执行。</p>
+                `
+            },
+            "goal-focused": {
+                title: "目标导向",
+                category: "日常习惯",
+                content: `
+                    <p>富人是以目标为导向的思考者。科里发现，<strong>80%的富人专注于实现某个单一目标</strong>，而且他们不仅设定目标，还制定具体的行动计划。</p>
+                    
+                    <p>富人的目标设定习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>长期和短期目标</strong>：富人同时设定长期愿景和短期可实现目标</li>
+                        <li><strong>目标具体化</strong>：目标必须是具体、可衡量、可实现、相关和有时限的(SMART)</li>
+                        <li><strong>每日回顾</strong>：富人每天都会回顾自己的目标，确保行动与目标一致</li>
+                        <li><strong>目标可视化</strong>：许多富人使用愿景板或想象练习来保持动力</li>
+                        <li><strong>责任系统</strong>：富人向他人汇报进度，增加责任感</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "没有目标，就像在迷雾中航行。富人清楚地知道自己的目的地，并制定航线到达那里。"
+                    </div>
+                    
+                    <p>科里强调，设定目标只是第一步。真正的关键是制定实现目标的日常习惯。富人不会只设定年度目标，他们会将大目标分解为每日和每周的行动步骤。</p>
+                    
+                    <p>研究发现，写下目标的人比不写的人实现目标的可能性高42%。富人不仅写下目标，还定期追踪进度，根据需要调整策略。</p>
+                `
+            },
+            "continuous-learning": {
+                title: "持续学习",
+                category: "日常习惯",
+                content: `
+                    <p>富人视自己为终身学习者。科里的研究发现，<strong>88%的富人每天至少阅读30分钟</strong>，而且他们阅读的主要目的是自我提升，而不是娱乐。</p>
+                    
+                    <p>富人的学习习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>每日阅读</strong>：63%的富人在通勤时听有声书或播客</li>
+                        <li><strong>专业发展</strong>：富人不断更新自己领域的知识</li>
+                        <li><strong>跨领域学习</strong>：富人学习多个领域的知识，培养综合思维</li>
+                        <li><strong>从失败中学习</strong>：富人将失败视为学习机会，而不是挫折</li>
+                        <li><strong>寻求反馈</strong>：富人主动寻求建设性批评，以改进自己</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "教育不会在你离开学校时结束。对富人来说，学习是一生的追求。"
+                    </div>
+                    
+                    <p>科里指出，富人的阅读偏好与穷人不同。富人倾向于阅读自我提升类书籍、传记、历史和个人理财书籍，而穷人更多阅读娱乐性内容。</p>
+                    
+                    <p>持续学习的重要性在于，它使富人能够适应变化、发现新机会并保持竞争优势。在一个快速变化的世界中，学习能力比已有知识更重要。</p>
+                `
+            },
+            "health-first": {
+                title: "健康优先",
+                category: "日常习惯",
+                content: `
+                    <p>富人明白，没有健康，财富和成功就失去了意义。科里发现，<strong>76%的富人坚持有氧运动，每周至少4天</strong>，而且他们高度重视饮食和睡眠质量。</p>
+                    
+                    <p>富人的健康习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>定期运动</strong>：富人有规律的运动计划，通常结合有氧和力量训练</li>
+                        <li><strong>健康饮食</strong>：富人注意营养均衡，限制加工食品和糖的摄入</li>
+                        <li><strong>充足睡眠</strong>：89%的富人每晚睡眠7-8小时</li>
+                        <li><strong>压力管理</strong>：富人通过冥想、爱好或其他活动管理压力</li>
+                        <li><strong>定期体检</strong>：富人进行预防性医疗检查，而不是等到生病</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "健康是富人的首要财富。没有它，其他一切都变得困难。"
+                    </div>
+                    
+                    <p>科里的研究显示，健康习惯与财务成功之间存在直接关联。运动不仅改善身体健康，还能增强心理韧性、提高注意力和创造力——这些都是商业成功的关键要素。</p>
+                    
+                    <p>富人将健康视为长期投资，而不是短期任务。他们明白，保持健康可以延长生产年限，提高生活质量，并减少医疗费用。</p>
+                `
+            },
+            "relationships": {
+                title: "人际关系",
+                category: "建立和维护高质量关系",
+                content: `
+                    <p>富人理解人际关系网络的价值。科里发现，富人花大量时间建立和维护高质量的人际关系，这些关系为他们提供支持、机会和不同的视角。</p>
+                    
+                    <p>富人的人际关系习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>战略性社交</strong>：富人有意识地与积极、成功的人交往</li>
+                        <li><strong>维护关系</strong>：富人定期与重要联系人保持联系</li>
+                        <li><strong>参加行业活动</strong>：富人参加专业会议和社交活动</li>
+                        <li><strong>建立互利关系</strong>：富人专注于如何为他人提供价值</li>
+                        <li><strong>培养支持性圈子</strong>：富人周围是鼓励他们成长的人</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "你的人际关系网络决定了你的净值。富人与那些能激励他们、挑战他们并帮助他们成长的人交往。"
+                    </div>
+                    
+                    <p>科里强调，富人的人际关系策略是质量胜过数量。他们不会试图认识每个人，而是专注于建立少数深厚、有价值的关系。</p>
+                    
+                    <p>研究显示，富人每周花5-10小时进行网络建设活动。他们明白，许多商业机会来自人际关系，而不是广告或求职网站。</p>
+                `
+            },
+            "network-building": {
+                title: "人脉建设",
+                category: "人际关系",
+                content: `
+                    <p>富人有意识、有策略地建设人际关系网络。科里发现，<strong>68%的富人每月至少参加一次行业会议或社交活动</strong>，而且他们不是被动参与者，而是主动建立联系。</p>
+                    
+                    <p>富人的人脉建设策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>提前准备</strong>：在参加活动前研究参与者，确定想见的人</li>
+                        <li><strong>提供价值</strong>：富人首先考虑如何帮助他人，而不是能从中得到什么</li>
+                        <li><strong>跟进联系</strong>：富人会在活动后24-48小时内跟进新联系人</li>
+                        <li><strong>维护关系</strong>：富人定期与联系人保持联系，即使不需要帮助</li>
+                        <li><strong>多元化网络</strong>：富人建立跨行业、跨领域的人际关系</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "成功不是你知道什么，而是你认识谁——以及谁知道你。富人理解这一点，并据此行动。"
+                    </div>
+                    
+                    <p>科里指出，有效的人脉建设不是收集名片，而是建立真正的、互利的关系。富人专注于成为资源，为他人提供价值，这自然吸引了高质量的联系人。</p>
+                    
+                    <p>富人还明白"弱联系"的力量。研究显示，许多工作机会和商业创意不是来自亲密朋友，而是来自熟人网络。</p>
+                `
+            },
+            "avoid-toxic": {
+                title: "远离消耗者",
+                category: "人际关系",
+                content: `
+                    <p>富人有意识地限制与消极、有毒的人的接触。科里发现，富人明白"你的水平是你最常交往的五个人的平均值"，因此他们选择与积极、成功的人为伴。</p>
+                    
+                    <p>富人避免的消耗者类型包括：</p>
+                    
+                    <ul>
+                        <li><strong>永久的受害者</strong>：总是抱怨、从不承担责任的人</li>
+                        <li><strong>梦想扼杀者</strong>：批评他人目标和抱负的人</li>
+                        <li><strong>八卦传播者</strong>：专注于他人缺点而不是自己成长的人</li>
+                        <li><strong>时间消耗者</strong>：浪费他人时间而没有价值的人</li>
+                        <li><strong>消极影响者</strong>：有不良习惯（如过度饮酒、赌博）的人</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "远离那些拖你后腿的人。富人保护自己的心理空间，就像保护自己的财务状况一样。"
+                    </div>
+                    
+                    <p>科里强调，这并不意味着富人傲慢或势利。相反，他们理解环境对人的影响，并有意识地创造支持自己目标的环境。</p>
+                    
+                    <p>当无法完全避免消耗者时（如家庭成员），富人设定明确的界限，限制接触的时间和话题。他们学会保护自己的心理能量，专注于建设性关系。</p>
+                `
+            },
+            "mentorship": {
+                title: "寻求导师",
+                category: "人际关系",
+                content: `
+                    <p>富人积极寻求导师的指导。科里发现，<strong>93%的富人认为导师对他们的成功至关重要</strong>。导师提供经验、智慧和视角，帮助富人避免常见错误，加速成长。</p>
+                    
+                    <p>富人的导师关系策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>主动寻找</strong>：富人不会等待导师出现，而是主动寻找合适的人选</li>
+                        <li><strong>尊重时间</strong>：富人尊重导师的时间，提前准备问题，高效沟通</li>
+                        <li><strong>接受批评</strong>：富人虚心接受导师的反馈，即使不舒服</li>
+                        <li><strong>表达感激</strong>：富人定期感谢导师的帮助，有时通过具体行动</li>
+                        <li><strong>成为导师</strong>：许多富人在成功后也成为他人的导师</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "导师是已经走过你要走的路的人。他们可以指出你看不到的陷阱和机会。"
+                    </div>
+                    
+                    <p>科里指出，导师关系不一定是正式的。许多富人从书籍、播客和公开演讲中学习，将这些作者和演讲者视为"虚拟导师"。</p>
+                    
+                    <p>富人明白，好的导师关系是互利的。他们寻找方式为导师提供价值，无论是执行想法、提供新视角还是帮助处理任务。</p>
+                `
+            },
+            "giving-back": {
+                title: "回馈社会",
+                category: "人际关系",
+                content: `
+                    <p>富人相信回馈社区和社会的重要性。科里发现，<strong>72%的富人每月至少做5小时的志愿者工作</strong>，而且他们经常向慈善机构捐款。</p>
+                    
+                    <p>富人回馈社会的方式包括：</p>
+                    
+                    <ul>
+                        <li><strong>志愿服务</strong>：富人贡献时间给与自己价值观一致的组织</li>
+                        <li><strong>慈善捐赠</strong>：富人定期向慈善机构捐款，通常有策略地选择</li>
+                        <li><strong>指导他人</strong>：富人分享知识和经验，帮助他人成长</li>
+                        <li><strong>社区参与</strong>：富人参与本地社区活动和倡议</li>
+                        <li><strong>社会责任</strong>：许多富人的企业有社会责任项目</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "真正的成功不仅是你为自己创造了什么，还有你为他人贡献了什么。富人理解这一点。"
+                    </div>
+                    
+                    <p>科里强调，回馈社会不仅是道德行为，也对富人自己有益。志愿服务和慈善活动可以扩展人际关系网络，提供新的视角，并增加生活满足感。</p>
+                    
+                    <p>许多富人发现，回馈社会帮助他们保持谦逊，感恩已有的成功，并与社区建立更深的联系。这反过来又创造了更多的商业和个人机会。</p>
+                `
+            },
+            "financial-habits": {
+                title: "财务习惯",
+                category: "明智的财务决策与管理",
+                content: `
+                    <p>富人有谨慎、纪律严明的财务习惯。科里发现，富人不会依赖单一收入来源，他们会量入为出，并系统地储蓄和投资。</p>
+                    
+                    <p>富人的财务习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>量入为出</strong>：富人花的比赚的少，即使收入增加</li>
+                        <li><strong>自动储蓄</strong>：富人自动将收入的一部分转入储蓄和投资账户</li>
+                        <li><strong>多元化收入</strong>：富人平均有3个收入来源</li>
+                        <li><strong>避免坏债</strong>：富人避免高息消费债务</li>
+                        <li><strong>长期投资</strong>：富人采用买入并持有的投资策略</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "富人让钱为他们工作。他们理解复利的力量，并据此采取行动。"
+                    </div>
+                    
+                    <p>科里指出，富人与穷人的关键区别不是收入水平，而是财务习惯。许多高收入者实际上是"月光族"，而许多中等收入者通过明智的财务习惯积累了财富。</p>
+                    
+                    <p>富人视储蓄为支付给自己的首要账单。他们先储蓄，然后靠剩余的钱生活，而不是反过来。这种心态转变是财务成功的关键。</p>
+                `
+            },
+            "living-below": {
+                title: "量入为出",
+                category: "财务习惯",
+                content: `
+                    <p>富人即使有能力购买奢侈品，也选择量入为出。科里发现，<strong>94%的富人花的比赚的少</strong>，而且他们会随着收入增加而增加储蓄率，而不是生活方式。</p>
+                    
+                    <p>富人量入为出的策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>预算制定</strong>：65%的富人遵循严格的月度预算</li>
+                        <li><strong>延迟满足</strong>：富人愿意为长期目标推迟短期消费</li>
+                        <li><strong>价值消费</strong>：富人根据价值而不是地位做购买决定</li>
+                        <li><strong>避免攀比</strong>：富人不受"邻居效应"影响</li>
+                        <li><strong>应急基金</strong>：富人保持足够的现金储备以应对意外</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "财富不是你花了多少，而是你留住了多少。富人明白积累财富需要克制消费欲望。"
+                    </div>
+                    
+                    <p>科里强调，量入为出并不意味着过贫穷的生活。相反，它是关于有意识地消费，确保支出与个人价值观和长期目标一致。</p>
+                    
+                    <p>富人区分"需要"和"想要"，并在两者之间找到平衡。他们可能在对自己重要的事情上花钱（如教育、健康），但在不重要的事情上节俭。</p>
+                `
+            },
+            "automatic-savings": {
+                title: "自动储蓄",
+                category: "财务习惯",
+                content: `
+                    <p>富人使储蓄自动化，这样就不需要依赖意志力。科里发现，<strong>几乎所有的富人都使用自动转账</strong>，将收入的一部分直接转入储蓄和投资账户。</p>
+                    
+                    <p>富人的自动储蓄系统包括：</p>
+                    
+                    <ul>
+                        <li><strong>发薪日转账</strong>：富人设定在发薪日自动转账到储蓄账户</li>
+                        <li><strong>多重账户</strong>：富人有不同的账户用于不同目的（应急、投资、大额购买）</li>
+                        <li><strong>逐步增加</strong>：富人随着收入增加逐步提高储蓄率</li>
+                        <li><strong>退休账户最大化</strong>：富人充分利用退休账户的税收优惠</li>
+                        <li><strong>奖金处理</strong>：富人自动将奖金和意外收入的至少50%存入储蓄</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "如果你必须先看到钱才能存钱，你永远不会存钱。富人使储蓄自动化，这样就不会错过它。"
+                    </div>
+                    
+                    <p>科里建议，即使从收入的5-10%开始自动储蓄，随着时间的推移也会产生显著影响。关键是让这个过程自动化，这样就不需要每次做决定。</p>
+                    
+                    <p>富人理解"先支付自己"的原则。在支付账单或进行任何消费之前，他们先为自己的未来储蓄。这种心态转变是财务独立的关键。</p>
+                `
+            },
+            "diversified-investing": {
+                title: "多元化投资",
+                category: "财务习惯",
+                content: `
+                    <p>富人通过多元化投资保护并增长财富。科里发现，<strong>富人平均有3个收入来源</strong>，而且他们的投资分散在不同资产类别中。</p>
+                    
+                    <p>富人的投资策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>资产配置</strong>：富人根据年龄、目标和风险承受能力分配资产</li>
+                        <li><strong>长期视角</strong>：富人采用买入并持有的策略，避免市场时机选择</li>
+                        <li><strong>定期再平衡</strong>：富人定期调整投资组合，维持目标配置</li>
+                        <li><strong>专业建议</strong>：许多富人使用财务顾问，但自己保持教育</li>
+                        <li><strong>税收效率</strong>：富人考虑投资决策的税收影响</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "不要把所有的鸡蛋放在一个篮子里。富人通过多元化管理风险，同时抓住增长机会。"
+                    </div>
+                    
+                    <p>科里指出，富人不会试图"击败市场"。相反，他们专注于一致的、纪律严明的投资，利用复利的力量。</p>
+                    
+                    <p>富人明白，投资不仅仅是股票市场。他们的投资可能包括房地产、企业所有权、债券和其他资产。关键是找到符合个人知识、兴趣和风险承受能力的投资。</p>
+                `
+            },
+            "financial-education": {
+                title: "财务教育",
+                category: "财务习惯",
+                content: `
+                    <p>富人持续学习财务知识。科里发现，<strong>85%的富人每月至少花5小时学习个人财务和投资</strong>，而且他们将自己视为自己财务状况的最终责任人。</p>
+                    
+                    <p>富人的财务教育习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>持续阅读</strong>：富人定期阅读财务书籍、杂志和网站</li>
+                        <li><strong>参加会议</strong>：富人参加投资研讨会和财务规划会议</li>
+                        <li><strong>咨询专家</strong>：富人使用财务顾问，但自己做出最终决定</li>
+                        <li><strong>网络学习</strong>：富人与其他投资者交流想法和经验</li>
+                        <li><strong>实践学习</strong>：富人从小额投资开始，积累经验</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "财务文盲的代价是巨大的。富人投资于自己的财务教育，就像投资于股票一样。"
+                    </div>
+                    
+                    <p>科里强调，财务教育不是一次性事件，而是持续的过程。随着个人情况、经济环境和投资选择的变化，富人不断更新自己的知识。</p>
+                    
+                    <p>富人明白，没有人会像你自己一样关心你的财务未来。因此，即使使用专业顾问，他们也确保自己理解基本概念，能够评估建议的质量。</p>
+                `
+            },
+            "self-improvement": {
+                title: "自我提升",
+                category: "持续成长与心态培养",
+                content: `
+                    <p>富人致力于持续的个人成长。科里发现，富人视自己为永远在发展的作品，他们不断寻求改进思维方式、技能和习惯。</p>
+                    
+                    <p>富人的自我提升习惯包括：</p>
+                    
+                    <ul>
+                        <li><strong>积极心态培养</strong>：富人练习感恩和乐观思考</li>
+                        <li><strong>失败重构</strong>：富人将失败视为学习机会</li>
+                        <li><strong>自律发展</strong>：富人通过日常习惯培养意志力</li>
+                        <li><strong>目标导向行动</strong>：富人使日常行动与长期目标一致</li>
+                        <li><strong>情绪智力</strong>：富人培养自我意识和同理心</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "成功不是终点，而是旅程。富人享受成长的过程，而不仅仅是结果。"
+                    </div>
+                    
+                    <p>科里指出，自我提升的最大障碍是自我限制的信念。富人通过挑战这些信念、尝试新事物和走出舒适区来克服它们。</p>
+                    
+                    <p>富人明白，外在成功始于内在成长。在能够改变财务状况之前，他们必须改变思维方式、习惯和自我认知。</p>
+                `
+            },
+            "positive-mindset": {
+                title: "积极心态",
+                category: "自我提升",
+                content: `
+                    <p>富人有意识地培养积极心态。科里发现，<strong>积极的富人（对生活总体满意）与消极的富人比例是100:0</strong>，而且他们使用具体策略来维持这种心态。</p>
+                    
+                    <p>富人培养积极心态的策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>每日感恩</strong>：81%的富人保持感恩清单</li>
+                        <li><strong>乐观思考</strong>：富人专注于解决方案，而不是问题</li>
+                        <li><strong>积极自我对话</strong>：富人监控并调整内心对话</li>
+                        <li><strong>环境控制</strong>：富人限制接触负面新闻和媒体</li>
+                        <li><strong>正念练习</strong>：许多富人通过冥想培养当下意识</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "你的思想是你的现实。富人明白，积极心态不是偶然的，而是通过日常实践培养的。"
+                    </div>
+                    
+                    <p>科里强调，积极心态不是否认挑战或困难，而是选择关注机会和可能性。富人承认问题，但迅速转向寻找解决方案。</p>
+                    
+                    <p>富人明白，心态影响决策质量、人际关系和压力水平。通过培养积极心态，他们提高了成功应对生活挑战的能力。</p>
+                `
+            },
+            "embracing-failure": {
+                title: "拥抱失败",
+                category: "自我提升",
+                content: `
+                    <p>富人将失败视为必要的学习步骤。科里发现，<strong>27%的富人曾至少经历一次重大商业失败</strong>，但他们没有放弃，而是从中学习并继续前进。</p>
+                    
+                    <p>富人对待失败的态度包括：</p>
+                    
+                    <ul>
+                        <li><strong>失败重构</strong>：富人将失败视为数据，而不是定义</li>
+                        <li><strong>快速恢复</strong>：富人允许自己感受失望，但迅速转向学习模式</li>
+                        <li><strong>责任承担</strong>：富人承认自己在失败中的作用，不责怪他人</li>
+                        <li><strong>模式识别</strong>：富人分析失败，识别可以改变的模式</li>
+                        <li><strong>分享经验</strong>：许多富人公开分享失败故事，帮助他人学习</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "失败不是成功的反面，而是成功的一部分。每个富人都有一连串的失败，这些失败最终引导他们成功。"
+                    </div>
+                    
+                    <p>科里指出，对失败的恐惧是大多数人从未开始的主要原因。富人通过行动克服这种恐惧，理解失败是尝试新事物的自然结果。</p>
+                    
+                    <p>富人明白，最大的失败是不尝试。他们宁愿尝试并失败，也不愿因恐惧而停滞不前。这种心态使他们能够抓住别人错过的机会。</p>
+                `
+            },
+            "self-discipline": {
+                title: "自律",
+                category: "自我提升",
+                content: `
+                    <p>富人通过自律将目标转化为现实。科里发现，自律是富人最一致的特征，它使他们能够坚持长期计划，即使面对短期不适。</p>
+                    
+                    <p>富人培养自律的策略包括：</p>
+                    
+                    <ul>
+                        <li><strong>习惯建立</strong>：富人通过重复将行为转化为自动习惯</li>
+                        <li><strong>诱惑管理</strong>：富人主动减少环境中的诱惑</li>
+                        <li><strong>意志力保护</strong>：富人理解意志力有限，优先处理重要任务</li>
+                        <li><strong>责任系统</strong>：富人向他人承诺，增加坚持动力</li>
+                        <li><strong>小胜利累积</strong>：富人从小任务开始，建立成功动力</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "自律是连接目标和成就的桥梁。富人明白，没有自律，即使最好的计划也会失败。"
+                    </div>
+                    
+                    <p>科里强调，自律不是与生俱来的特质，而是可以通过实践发展的技能。富人从小的承诺开始，逐渐建立自律"肌肉"。</p>
+                    
+                    <p>富人明白，自律不是关于完美，而是关于一致性。他们允许自己偶尔偏离计划，但迅速回到正轨，而不是完全放弃。</p>
+                `
+            },
+            "purpose-driven": {
+                title: "目标驱动",
+                category: "自我提升",
+                content: `
+                    <p>富人由超越金钱的目标驱动。科里发现，<strong>富人通常有强烈的使命感和目标感</strong>，这为他们提供动力和韧性，即使在困难时期。</p>
+                    
+                    <p>富人发现和培养目标的方法包括：</p>
+                    
+                    <ul>
+                        <li><strong>价值观澄清</strong>：富人明确自己的核心价值观</li>
+                        <li><strong>激情探索</strong>：富人尝试不同活动，发现真正享受的事情</li>
+                        <li><strong>优势利用</strong>：富人专注于发挥自己的天赋和优势</li>
+                        <li><strong>需求识别</strong>：富人寻找自己能够服务的需求</li>
+                        <li><strong>愿景创建</strong>：富人想象自己对世界的理想影响</li>
+                    </ul>
+                    
+                    <div class="quote">
+                        "当你的工作与目标一致时，它就不再是工作。富人找到将激情与贡献结合的方式。"
+                    </div>
+                    
+                    <p>科里指出，目标不必是宏大的或改变世界的。它可以简单到成为家庭的好榜样，在自己的领域做到最好，或以某种方式服务社区。</p>
+                    
+                    <p>富人明白，目标驱动的生活更有满足感和韧性。当工作与个人目标一致时，他们更有动力克服障碍，并从挫折中恢复。</p>
+                `
+            }
+        };
+
+        // DOM元素
+        const centralNode = document.getElementById('centralNode');
+        const branchNodes = document.querySelectorAll('.branch-node, .sub-node');
+        const detailsPanel = document.getElementById('detailsPanel');
+        const overlay = document.getElementById('overlay');
+        const closeBtn = document.getElementById('closeBtn');
+        const detailsTitle = document.getElementById('detailsTitle');
+        const detailsCategory = document.getElementById('detailsCategory');
+        const detailsContent = document.getElementById('detailsContent');
+
+        // 显示节点详情
+        function showNodeDetails(nodeId) {
+            const node = nodeData[nodeId];
+            if (!node) return;
+            
+            detailsTitle.textContent = node.title;
+            detailsCategory.textContent = node.category;
+            detailsContent.innerHTML = node.content;
+            
+            detailsPanel.classList.add('active');
+            overlay.classList.add('active');
+            
+            // 滚动到顶部
+            detailsPanel.scrollTop = 0;
+        }
+
+        // 关闭详情面板
+        function closeDetailsPanel() {
+            detailsPanel.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // 事件监听器
+        centralNode.addEventListener('click', () => {
+            showNodeDetails('central');
+        });
+
+        branchNodes.forEach(node => {
+            node.addEventListener('click', () => {
+                const nodeId = node.getAttribute('data-node');
+                showNodeDetails(nodeId);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeDetailsPanel);
+        overlay.addEventListener('click', closeDetailsPanel);
+
+        // 键盘支持：按ESC键关闭面板
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailsPanel();
+            }
+        });
+
+        // 初始显示中央节点内容
+        window.addEventListener('load', () => {
+            // 可选：自动打开中央节点内容
+            // showNodeDetails('central');
+        });
+    </script>
+</body>
+</html>
